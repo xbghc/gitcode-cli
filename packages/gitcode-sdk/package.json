@@ -1,0 +1,71 @@
+{
+  "name": "@xbghc/gitcode-sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for GitCode REST API with type-safe wrappers for users, repositories, pull requests, and issues.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -b",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:unit": "vitest run src/__tests__/unit src/utils",
+    "test:e2e": "vitest run src/__tests__/e2e",
+    "test:all": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:ui": "vitest --ui",
+    "prepublishOnly": "pnpm build && pnpm typecheck"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "keywords": [
+    "gitcode",
+    "sdk",
+    "api",
+    "client",
+    "rest",
+    "git",
+    "typescript",
+    "pull-request",
+    "issues"
+  ],
+  "author": "xbghc",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xbghc/gitcode-cli.git",
+    "directory": "packages/gitcode-sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/xbghc/gitcode-cli/issues"
+  },
+  "homepage": "https://github.com/xbghc/gitcode-cli#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "bottleneck": "^2.19.5",
+    "git-url-parse": "^16.1.0",
+    "got": "^14.4.9",
+    "zod": "^4.1.7"
+  },
+  "devDependencies": {
+    "@vitest/ui": "^4.0.7",
+    "vitest": "^4.0.7"
+  }
+}
