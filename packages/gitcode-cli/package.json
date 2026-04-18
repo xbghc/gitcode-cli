@@ -1,0 +1,59 @@
+{
+  "name": "@xbghc/gitcode-cli",
+  "version": "0.1.0",
+  "description": "CLI for GitCode.",
+  "type": "module",
+  "bin": {
+    "gitcode": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "node ./scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo",
+    "lint": "eslint .",
+    "start": "node dist/index.js",
+    "prepublishOnly": "pnpm build && pnpm typecheck"
+  },
+  "keywords": [
+    "gitcode",
+    "cli",
+    "git",
+    "command-line",
+    "tool",
+    "gitcode-sdk"
+  ],
+  "author": "xbghc",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xbghc/gitcode-cli.git",
+    "directory": "packages/gitcode-cli"
+  },
+  "bugs": {
+    "url": "https://github.com/xbghc/gitcode-cli/issues"
+  },
+  "homepage": "https://github.com/xbghc/gitcode-cli#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.1",
+    "esbuild": "^0.21.5"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^7.10.0",
+    "@xbghc/gitcode-sdk": "workspace:*",
+    "commander": "^14.0.0",
+    "conf": "^15.0.2",
+    "open": "^10.1.0",
+    "simple-git": "^3.30.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
